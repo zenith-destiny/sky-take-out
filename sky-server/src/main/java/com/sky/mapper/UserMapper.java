@@ -25,6 +25,6 @@ public interface UserMapper {
      * @param userId
      * @return
      */
-    @Select("select * from user where openid = #{userId}")
+    @Select("select * from user where id = #{id}")
     User getById(Long userId);
 }
