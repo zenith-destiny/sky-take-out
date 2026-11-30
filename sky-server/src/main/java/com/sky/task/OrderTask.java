@@ -35,7 +35,7 @@ public class OrderTask {
     }
 
     /**
-     *
+     *定时处理派送中的订单
      */
     @Scheduled(cron = "0 0 1 * * ?")
     public void processDeliverOrder(){
