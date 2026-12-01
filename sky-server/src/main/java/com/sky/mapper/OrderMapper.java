@@ -4,6 +4,7 @@ import com.github.pagehelper.Page;
 import com.sky.dto.OrdersPageQueryDTO;
 import com.sky.entity.Orders;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
 
 import java.time.LocalDateTime;
@@ -11,6 +12,18 @@ import java.util.List;
 
 @Mapper
 public interface OrderMapper {
+
+    /**
+     * 查询date日期对应的营业额数据
+     * @param begin
+     * @param end
+     * @param status
+     * @return
+     */
+    Double sumTurnover(@Param("begin")  LocalDateTime begin,
+                    @Param("end")    LocalDateTime end,
+                    @Param("status") Integer status);
+
     /**
      * 插入订单数据
      * @param order
@@ -56,6 +69,6 @@ public interface OrderMapper {
      * @param orderTime
      * @return
      */
-    @Select("select * from orders where status = #{status} and order_yime < #{orderTime}")
+    @Select("select * from orders where status = #{status} and order_time < #{orderTime}")
     List<Orders> getByStatusAndOrderTimeLT(Integer status, LocalDateTime orderTime);
 }
