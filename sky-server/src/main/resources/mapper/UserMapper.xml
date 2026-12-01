@@ -7,7 +7,7 @@
         values(#{openid},#{name},#{phone},#{sex},#{idNumber},#{avatar},#{createTime})
     </insert>
     
-    <select id="count" resultType="java.lang.Integer">
+    <select id="countUser" resultType="java.lang.Integer">
         select count(id) from user
         <where>
             <if test="begin != null">

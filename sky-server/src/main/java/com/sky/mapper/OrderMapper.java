@@ -24,6 +24,7 @@ public interface OrderMapper {
                     @Param("end")    LocalDateTime end,
                     @Param("status") Integer status);
 
+
     /**
      * 插入订单数据
      * @param order
@@ -71,4 +72,15 @@ public interface OrderMapper {
      */
     @Select("select * from orders where status = #{status} and order_time < #{orderTime}")
     List<Orders> getByStatusAndOrderTimeLT(Integer status, LocalDateTime orderTime);
+
+    /**
+     * 根据动态条件统计订单数量
+     * @param begin
+     * @param end
+     * @param status
+     * @return
+     */
+    Integer countOrders(@Param("begin")  LocalDateTime begin,
+                       @Param("end")    LocalDateTime end,
+                       @Param("status") Integer status);
 }

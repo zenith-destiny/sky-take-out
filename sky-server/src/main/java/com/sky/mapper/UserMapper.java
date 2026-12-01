@@ -38,6 +38,8 @@ public interface UserMapper {
      * @param end
      * @return
      */
-    Integer count(@Param("begin") LocalDateTime begin,
+    Integer countUser(@Param("begin") LocalDateTime begin,
                        @Param("end")    LocalDateTime end);
+
+
 }
