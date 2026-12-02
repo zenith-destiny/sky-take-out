@@ -1,6 +1,7 @@
 package com.sky.mapper;
 
 import com.github.pagehelper.Page;
+import com.sky.dto.GoodsSalesDTO;
 import com.sky.dto.OrdersPageQueryDTO;
 import com.sky.entity.Orders;
 import org.apache.ibatis.annotations.Mapper;
@@ -83,4 +84,13 @@ public interface OrderMapper {
     Integer countOrders(@Param("begin")  LocalDateTime begin,
                        @Param("end")    LocalDateTime end,
                        @Param("status") Integer status);
+
+    /**
+     * 统计指定时间内的销量前10
+     * @param begin
+     * @param end
+     * @return
+     */
+    List<GoodsSalesDTO> getSalesTop10(@Param("begin")  LocalDateTime begin,
+                                    @Param("end")    LocalDateTime end);
 }
